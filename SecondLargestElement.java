@@ -14,26 +14,34 @@ package Sep24;
 public class SecondLargestElement {
 
 	public static void main(String[] args) {
-		int arr[]={12, 7, 9, 15, 6};
-		int first=arr[0];
-		int second=arr[1];
-		for(int i=0;i<arr.length;i++) {
-			if(arr[i]>first) {
-				first=arr[i];
-				}
-		}
-			for(int j=0;j<arr.length;j++) {
-				if(first>arr[j]) {
-					second=arr[j];
-				}
-			}
-			
-		System.out.print(first+" "+second);
+		int arr[] ={12, 7, 9, 15, 6};
+		int first = arr[0];
+		int second = arr[1];
+        boolean check=false;
+        
+        for(int c=0;c<arr.length;c++) {
+        	if(arr[c]==first) {
+        		check=true;
+        	}
+        	else {
+        		check=false;
+        	}
+        }
+       if(check==true) {
+    	   System.out.println("No second largest element");
+        }
+        else {
+        	for (int i = 0; i < arr.length; i++) {
+    			if (arr[i] > first) {
+    				first = arr[i];
+    				for (int j = 0; j < arr.length; j++) {
+    					if (arr[j] < first && arr[j] > second) {
+    						second = arr[j];
+    					}
+    				}
+    			}
+    		}
+    		System.out.println("Second Largest Number is: " + second);        }	
 	}
-		
-		
 
-		
-	}
-
-
+}
